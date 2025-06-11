@@ -7,7 +7,7 @@ import { Injectable } from "@angular/core";
   providedIn: 'root',
 })
 export class ProductsService {
-  private apiUrl = 'http://localhost:5000/Products'; // התאמה לשם עם אות גדולה
+  private apiUrl = 'http://localhost:5001/Products'; // התאמה לשם עם אות גדולה
 
   constructor(private http: HttpClient) {}
 
@@ -17,11 +17,15 @@ export class ProductsService {
   }
 
   // 2. שליפת מוצר לפי מזהה
-getById(id: string): Observable<Product | null> {
-  return this.http.get<Product>(`${this.apiUrl}/product/${id}`).pipe(
-    map(product => product ?? null)
-  );
-}
+  getById(id: string): Observable<Product | null> {
+    return this.http.get<Product>(`${this.apiUrl}/product/${id}`).pipe(
+      map(product => product ?? null)
+    );
+  }
+
+  getPopular(): Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.apiUrl}/showPopular`);
+  }
 
 
 

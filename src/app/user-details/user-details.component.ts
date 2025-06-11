@@ -31,48 +31,29 @@ export class UserDetailsComponent implements OnInit {
       userData = JSON.parse(currentUser);
 
       // תומך במבנים שונים, מוודא שיש אימייל
-      const email = userData?.user?.email ?? userData?.email;
+      const email = userData?._email;
 
       if (!email) {
         alert('❌ אימייל המשתמש חסר!');
         this.router.navigate(['/profile/login']);
         return;
       }
-
-      // משתמשים באימייל כפי שהוא, בלי encodeURIComponent
-      this.usersService.getUserByEmail(email).subscribe(
-        (userDataFromServer: any) => {
-          if (!userDataFromServer) {
-            console.error('❌ משתמש לא נמצא!');
-            alert('❌ משתמש לא נמצא במערכת!');
-            this.router.navigate(['/profile/login']);
-            return;
-          }
-
-          console.log("✅ משתמש נטען מהשרת:", userDataFromServer);
-
-          this.userDetails = new User(
-            userDataFromServer.id,
-            userDataFromServer.username,
-            userDataFromServer.email,
-            userDataFromServer.firstName,
-            userDataFromServer.lastName,
-            userDataFromServer.role,
-            new Date(userDataFromServer.dateOfBirth),
-            userDataFromServer.password,
-            userDataFromServer.gender
-          );
-
-          if (userDataFromServer.profilePicture) {
-            this.userDetails.setProfilePicture(userDataFromServer.profilePicture);
-          }
-        },
-        (error) => {
-          console.error('❌ שגיאה בטעינת המשתמש מהשרת:', error);
-          alert('❌ שגיאה בטעינת פרטי המשתמש!');
-          this.router.navigate(['/profile/login']);
-        }
+      this.userDetails = new User(
+        userData._id,
+        userData._username,
+        userData._email,
+        userData._firstName,
+        userData._lastName,
+        userData._role,
+        new Date(userData._dateOfBirth),
+        userData._password,
+        userData._gender
       );
+      if (userData.profilePicture) {
+        this.userDetails.setProfilePicture(userData._profilePicture);
+      }
+      // משתמשים באימייל כפי שהוא, בלי encodeURIComponent
+
     } catch (error) {
       console.error('❌ שגיאה בפענוח הנתונים:', error);
       alert('❌ שגיאה בזיהוי המשתמש!');

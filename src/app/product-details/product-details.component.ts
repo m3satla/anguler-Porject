@@ -28,7 +28,7 @@ export class ProductDetailsComponent implements OnInit {
       this.loading = false;
       return;
     }
-
+    console.log('🔍 Fetching product with ID:', productId);
     this.productsService.getById(productId).subscribe({
       next: (product) => {
         console.log('product received in component:', product);

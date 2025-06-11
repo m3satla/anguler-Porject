@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -22,8 +22,9 @@ export class NavbarComponent implements OnInit {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.loadUserFromSession();
-        this.prepareNavRoutes();
+        this.getUserProfilePicture();
         this.checkNavbarVisibility();
+
       }
     });
   }
@@ -48,17 +49,18 @@ export class NavbarComponent implements OnInit {
       this.logged = false;
       return;
     }
+    console.log('🔄 משתמש מחובר:', user);
     this.currentUser = new User(
-      user._id || user.id || '',
-      user.username || '',
-      user.email || '',
-      user.firstName || '',
-      user.lastName || '',
-      user.role || '',
-      new Date(user.dateOfBirth || Date.now()),
-      user.password || '',
-      user.gender || '',
-      user.profilePicture || ''
+      user._id || '',
+      user._username || '',
+      user._email || '',
+      user._firstName || '',
+      user._lastName || '',
+      user._role || '',
+      new Date(user._dateOfBirth || Date.now()),
+      user._password || '',
+      user._gender || '',
+      user._profilePicture || ''
     );
     this.logged = true;
   }

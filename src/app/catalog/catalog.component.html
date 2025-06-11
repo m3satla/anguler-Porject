@@ -11,7 +11,6 @@
     <!-- הצגת המוצרים -->
     <div
       *ngFor="let product of filteredProducts; trackBy: trackByProductId"
-      class="product-item"
     >
       <app-prod-card [product]="product">
         <!-- כפתור מעבר למוצר -->
@@ -22,8 +21,8 @@
         <!-- כפתור "BUY ME" שמוסיף את המוצר לעגלה -->
         <button (click)="addToCart(product)">
           BUY ME
-        </button> 
-      </app-prod-card>      
+        </button>
+      </app-prod-card>
     </div>
   </div>
 </div>

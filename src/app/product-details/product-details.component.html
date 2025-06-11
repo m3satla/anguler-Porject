@@ -1,0 +1,17 @@
+<div *ngIf="loading">טוען מוצר...</div>
+
+<div *ngIf="!loading && errorMessage">
+  <p style="color: red;">{{ errorMessage }}</p>
+  <button (click)="back()">חזור</button>
+</div>
+
+<div *ngIf="!loading && product">
+  <h2>{{ product.name }}</h2>
+  <img [src]="product.imgPath" alt="{{ product.name }}" width="300">
+  <p><strong>מחיר:</strong> {{ product.price }} ₪</p>
+  <p><strong>קטגוריה:</strong> {{ product.category }}</p>
+  <p><strong>קטלוג:</strong> {{ product.catalog }}</p>
+  <p><strong>תיאור:</strong> {{ product.desc || product.description }}</p>
+
+  <button (click)="back()">חזור</button>
+</div>

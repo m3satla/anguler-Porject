@@ -1,0 +1,8 @@
+<div *ngIf="user; else redirecting">
+</div>
+
+<ng-template #redirecting>
+</ng-template>
+
+<!-- הוספת ה-router-outlet מחוץ ל-ngIf כך שייטען תמיד -->
+<router-outlet></router-outlet>

@@ -1,0 +1,28 @@
+/* .card-img-top {
+    width: 200px;
+}
+.card img {
+    height: 40vh;
+} */
+/* תמונה בכרטיס של הקומפוננטה app-prod-card */
+.card{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    background-color: var(--bkg-color);
+}
+.card-title {
+    color: var(--text-color)
+}
+.card-img-top {
+    display: block; /* התנהגות בלוק */
+    max-width: 70%; /* הגבלת רוחב ל-100% של האב */
+    width: 50%; /* וודא שהתמונה ממלאת את המלבנים */
+    height: 50%; /* הגבלת גובה התמונה */
+    object-fit: cover; /* התמונה תתמלא תוך שמירה על יחס פרופורציה */
+    border-radius: 5px; /* פינות מעוגלות */
+    margin: 0 center ; /* מרכז את התמונה */
+  }
+.card-text{
+    justify-content: start;
+}  

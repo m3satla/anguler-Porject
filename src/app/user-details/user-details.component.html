@@ -1,0 +1,49 @@
+<div class="container" *ngIf="userDetails; else noUser">
+  <div class="main-body">
+    <h2 class="text-center">User Details</h2>
+    <div class="row">
+      <div class="col-lg-4">
+        <div class="card profile-card">
+          <div class="card-body text-center">
+            <img
+              [src]="getUserProfilePicture()"
+              alt="User Profile Picture"
+              class="rounded-circle p-1 bg-primary profile-img"
+              width="110"
+              (error)="onImageError($event)"
+            />
+            <div class="mt-3">
+              <h4>{{ userDetails.getFirstName() }} {{ userDetails.getLastName() }}</h4>
+              <p>{{ userDetails.getRole() }}</p>
+              <p>{{ userDetails.getEmail() }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Personal Info</h5>
+            <p><strong>Full Name:</strong> {{ userDetails.getFirstName() }} {{ userDetails.getLastName() }}</p>
+            <p><strong>Email:</strong> {{ userDetails.getEmail() }}</p>
+            <p><strong>Role:</strong> {{ userDetails.getRole() }}</p>
+            <p><strong>Gender:</strong> {{ userDetails.getGender() }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #noUser>
+  <p class="text-center text-danger">No user data found. Please log in.</p>
+</ng-template>
+
+<div class="logout-container text-right">
+  <button class="btn btn-danger" (click)="logout()">Logout</button>
+  <div class="logout-container text-right">
+  <button class="btn btn-danger" (click)="logout()">Logout</button>
+  <button class="btn btn-warning ms-2" (click)="deleteCurrentUser()">Delete My Account</button>
+</div>
+
+</div>

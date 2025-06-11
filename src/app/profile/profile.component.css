@@ -1,0 +1,28 @@
+.profile-container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .profile-container h2 {
+    text-align: center;
+    color: #333;
+  }
+  
+  .user-details {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  
+  .user-details p {
+    margin: 8px 0;
+  }
+  
+  .user-details strong {
+    color: #555;
+  }
+  

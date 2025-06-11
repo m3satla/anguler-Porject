@@ -1,0 +1,65 @@
+<div class="container py-3 mt-5">
+  <form [formGroup]="addProductForm" (ngSubmit)="add()">
+    <div class="d-flex flex-column">
+      <div class="mb-3">
+        <label for="productName" class="form-label">Name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="productName"
+          formControlName="productName"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="productPrice" class="form-label">Price</label>
+        <input
+          type="number"
+          class="form-control"
+          id="productPrice"
+          formControlName="productPrice"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="productImage" class="form-label">Image URL</label>
+        <input
+          type="text"
+          class="form-control"
+          id="productImage"
+          formControlName="productImage"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="productDescription" class="form-label">Description</label>
+        <input
+          type="text"
+          class="form-control"
+          id="productDescription"
+          formControlName="productDescription"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="productCategory" class="form-label">Category</label>
+        <input
+          type="text"
+          class="form-control"
+          id="productCategory"
+          formControlName="productCategory"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="productCatalog" class="form-label">Catalog</label>
+        <input
+          type="text"
+          class="form-control"
+          id="productCatalog"
+          formControlName="productCatalog"
+        />
+      </div>
+    </div>
+
+    <div class="m-5 p-3 d-flex flex-column">
+      <button class="btn btn-success btn-lg mb-2" type="submit">Add</button>
+      <button class="btn btn-danger btn-lg" type="reset">Reset</button>
+    </div>
+  </form>
+</div>

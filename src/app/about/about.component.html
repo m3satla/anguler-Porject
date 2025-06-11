@@ -1,0 +1,19 @@
+<div class="profile-container">
+    <div class="profile-head">
+        <h1>About us</h1>
+        <p>
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem illum tenetur hic excepturi reprehenderit adipisci dolorem vero ipsum, eius error asperiores ducimus quam optio, porro reiciendis! Hic quasi tempora iste.
+        </p>
+
+    </div>
+    @for(member of members; track member) {
+        <app-about-card  
+        [name]="member.name" 
+        [tz]="member.tz" 
+        [imgPath]="member.imgPath"
+        [description]="member.description"
+        [mail]="member.mail"
+        
+        ></app-about-card>
+    }
+</div>

@@ -1,0 +1,50 @@
+body {
+    background-color: #f4f7fc;
+    font-family: 'Arial', sans-serif;
+}
+
+.profile-card {
+    background: linear-gradient(to bottom right, #ffffff, #e8f0ff);
+    border: 1px solid #d9e2ef;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.profile-img {
+    border: 3px solid #007bff;
+    transition: transform 0.3s ease-in-out;
+}
+
+.profile-img:hover {
+    transform: scale(1.1);
+}
+
+.card-title {
+    color: #007bff;
+    font-weight: bold;
+}
+
+.card-body {
+    background-color: var(--bkg-color);
+}
+
+.card-body p,h4 {
+    color: var(--text-color)
+}
+
+.progress-container p {
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.progress {
+    background-color: #e9ecef;
+    border-radius: 5px;
+    overflow: hidden;
+    height: 10px;
+}
+
+.progress-bar {
+    height: 10px;
+    line-height: 10px;
+}

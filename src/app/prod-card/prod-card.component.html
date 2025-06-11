@@ -1,0 +1,10 @@
+<div class="card">
+  <img class="card-img-top" [src]="product.imgPath" alt="Card image cap">
+  <div class="card-body">
+    <h5 class="card-title">{{ product.name }}</h5>
+    <p class="card-text">Price: {{ product.price }}</p>
+    <p class="card-text">Genre: {{ product.catalog }}</p>
+    <ng-content></ng-content>
+    <button *ngIf="showButton">Buy me</button>
+  </div>
+</div>

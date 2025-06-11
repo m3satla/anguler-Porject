@@ -1,0 +1,12 @@
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 2px;
+}
+
+.profile-img {
+    width: 200px;
+    border-radius: 150px;
+}

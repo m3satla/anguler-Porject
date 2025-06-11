@@ -1,0 +1,21 @@
+<div class="product-container">
+    <div *ngFor="let product of filteredProducts; trackBy: trackProduct" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <app-prod-card [product]="product"></app-prod-card>
+        <button (click)="goToProduct(product)">Go to {{ product.name }}</button>
+    </div>
+</div>
+
+<div class="contact-us-container">
+    <h2>Contact Us</h2>
+    <div class="social-bar">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+            <fa-icon [icon]="facebook"></fa-icon>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
+            <fa-icon [icon]="twitter"></fa-icon>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+            <fa-icon [icon]="instagram"></fa-icon>
+        </a>
+    </div>
+</div>

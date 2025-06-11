@@ -1,0 +1,8 @@
+<div class="category-buttons">
+  <button
+    *ngFor="let category of categories"
+    class="category-button"
+    (click)="onCategoryChange(category)">
+    {{ category }}
+  </button>
+</div>

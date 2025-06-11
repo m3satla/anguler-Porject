@@ -1,0 +1,29 @@
+<!-- קטגוריות -->
+<div class="category-buttons">
+  <button *ngFor="let category of categories" (click)="setCategory(category)">
+    {{ category }}
+  </button>
+</div>
+
+<!-- קטלוג מוצרים -->
+<div class="catalog-container">
+  <div class="products-grid">
+    <!-- הצגת המוצרים -->
+    <div
+      *ngFor="let product of filteredProducts; trackBy: trackByProductId"
+      class="product-item"
+    >
+      <app-prod-card [product]="product">
+        <!-- כפתור מעבר למוצר -->
+        <button *ngIf="product.name" (click)="goToProduct(product)">
+          {{ product.name }}
+        </button>
+
+        <!-- כפתור "BUY ME" שמוסיף את המוצר לעגלה -->
+        <button (click)="addToCart(product)">
+          BUY ME
+        </button> 
+      </app-prod-card>      
+    </div>
+  </div>
+</div>

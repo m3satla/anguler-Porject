@@ -1,0 +1,10 @@
+.main-content {
+    margin: 10dvh 0;
+    
+}
+
+@media (max-height: 600px) {
+    .main-content {
+        margin: 20dvh 0;
+    }
+}

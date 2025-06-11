@@ -1,0 +1,132 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "m3satla",
+      "email": "Liranbensimon18@gmail.com",
+      "firstName": "Liran",
+      "lastName": "BenSimon",
+      "role": "Admin",
+      "dateOfBirth": "2003-03-20",
+      "password": "Liranbs321",
+      "gender": "male",
+      "profilePicture": "http://localhost:4200/assets/profile/liran.jpg"
+    },
+    {
+      "id": "2",
+      "username": "daniel",
+      "email": "daniel@gmail.com",
+      "firstName": "Daniel",
+      "lastName": "Fri",
+      "role": "normal",
+      "dateOfBirth": "2003-03-20",
+      "password": "Liranbs321",
+      "gender": "male"
+    },
+    {
+      "id": "3",
+      "username": "bubu",
+      "email": "bubu@gmail.com",
+      "firstName": "bubu",
+      "lastName": "bub",
+      "role": "normal",
+      "dateOfBirth": "2003-03-20",
+      "password": "Liranbs321",
+      "gender": "female"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "gta",
+      "catalog": "Open world",
+      "price": 20,
+      "description": "Grand Theft Auto V is an action-adventure game where you can explore an open world, engage in missions, and much more.",
+      "imgPath": "assets/products/overwatch.jpeg",
+      "category": "open world",
+      "desc": "open world"
+    },
+    {
+      "id": "2",
+      "name": "god of war",
+      "catalog": "Button masher",
+      "price": 240,
+      "description": "God of War is an action-adventure game where you use various buttons to engage in combos and take down enemies in a mythological world.",
+      "imgPath": "assets/products/gow.webp",
+      "category": "action"
+    },
+    {
+      "id": "3",
+      "name": "call of duty black ops",
+      "catalog": "Shooter",
+      "price": 200,
+      "description": "Call of Duty Black Ops is a first-person shooter game featuring intense action and tactical multiplayer modes.",
+      "imgPath": "assets/products/blackops.jpg",
+      "category": "shooter"
+    },
+    {
+      "id": "4",
+      "name": "ghost of tsushima",
+      "catalog": "Souls genre",
+      "price": 195,
+      "description": "Ghost of Tsushima is an action game that incorporates stealth and combat mechanics inspired by the Souls genre.",
+      "imgPath": "assets/products/got.jpg",
+      "category": "souls genre"
+    },
+    {
+      "id": "5",
+      "name": "tekken7",
+      "catalog": "Fighting",
+      "price": 70,
+      "description": "Tekken 7 is a 3D fighting game where players fight using various characters with unique fighting styles.",
+      "imgPath": "assets/products/tekken.jpg",
+      "category": "fighting"
+    },
+    {
+      "id": "6",
+      "name": "Dragon ball: xenoverse 2",
+      "catalog": "Fighting",
+      "price": 60,
+      "description": "Dragon Ball Xenoverse 2 is a fighting game where players battle with characters from the Dragon Ball universe.",
+      "imgPath": "assets/products/xeno.jpg",
+      "category": "fighting"
+    },
+    {
+      "id": "7",
+      "name": "witcher 3",
+      "catalog": "Open world",
+      "price": 300,
+      "description": "The Witcher 3 is an expansive open world RPG game where you play as Geralt, a monster hunter, navigating a fantasy world.",
+      "imgPath": "assets/products/witcher.jpeg",
+      "category": "RPG"
+    },
+    {
+      "id": "8",
+      "name": "street fighter V",
+      "catalog": "Button masher",
+      "price": 80,
+      "description": "Street Fighter V is a competitive 2D fighting game where players can perform complex button combinations to unleash powerful attacks.",
+      "imgPath": "assets/products/streetfighter5.jpeg",
+      "category": "fighting"
+    },
+    {
+      "id": "9",
+      "name": "overwatch2",
+      "catalog": "Shooter",
+      "price": 150,
+      "description": "Overwatch is a team-based first-person shooter game where players work together to capture objectives and defeat enemies.",
+      "imgPath": "assets/products/overwatch.jpeg",
+      "category": "shooter"
+    },
+    {
+      "id": "10",
+      "name": "dark souls",
+      "catalog": "Souls genre",
+      "price": 250,
+      "description": "Dark Souls is a critically acclaimed action RPG known for its challenging combat and intricate world design.",
+      "imgPath": "assets/products/darksouls.jpeg",
+      "category": "souls genre"
+    }
+
+  ]
+}

@@ -1,0 +1,32 @@
+<nav class="navbar" *ngIf="showNavbar">
+  <div class="nav-links">
+    <div *ngFor="let route of navRoutes; trackBy: trackByFn">
+      <a class="navLink" [routerLink]="route.path" routerLinkActive="active">
+        {{ route.title | titlecase }}
+      </a>
+    </div>
+  </div>
+
+  <div class="user-section">
+    <div *ngIf="logged">
+      <div class="user-profile">
+        <div class="dropdown">
+          <button class="dropbtn">
+            <img [src]="getUserProfilePicture()" alt="Profile Picture" class="profile-img" (error)="onImageError($event)" />
+          </button>
+          <div class="dropdown-content">
+            <a [routerLink]="getLoginOrProfilePath()">Profile</a>
+            <a (click)="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!logged">
+      <a [routerLink]="'/profile/login'" class="navLink">Login</a>
+    </div>
+  </div>
+
+  <div>
+    <button class="theme-toggle-btn" (click)="themeChange()">🌓</button>
+  </div>
+</nav>

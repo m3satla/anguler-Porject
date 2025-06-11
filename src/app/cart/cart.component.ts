@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CartService } from '../../services/cart.service';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
+import { User } from '../users/user';
 
 @Component({
   selector: 'app-cart',
@@ -13,7 +14,7 @@ import { Router, RouterModule } from '@angular/router';
 export class CartComponent implements OnInit {
   cart: any = null;
   isUserLoggedIn: boolean = false;
-
+  user: User | null = null;
   constructor(
     public cartService: CartService,
     public router: Router
@@ -25,13 +26,28 @@ export class CartComponent implements OnInit {
   }
 
   checkUserLogin() {
-    this.isUserLoggedIn = !!sessionStorage.getItem('currentUser');
+    const user = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+
+    this.isUserLoggedIn = !!user;
+    this.user = new User(
+      user._id,
+      user._username,
+      user._email,
+      user._firstName,
+      user._lastName,
+      user._role,
+      new Date(user._dateOfBirth),
+      user._password,
+      user._gender,
+      user._profilePicture
+    );
+
   }
 
   loadCart() {
-    const user = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
-    if (user && user.mail) {
-      this.cartService.getCartFromMongo(user.mail).subscribe({
+    const user = this.user;
+    if (user && user.getEmail()) {
+      this.cartService.getCartFromMongo(user.getEmail()).subscribe({
         next: (res: any) => {
           this.cart = res;
         },

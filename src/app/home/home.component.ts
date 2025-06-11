@@ -36,7 +36,7 @@ export class HomeComponent implements OnInit {
 
   // טוען את המוצרים מה-API
   loadProducts(): void {
-    this.productsService.getProducts().subscribe(
+    this.productsService.getPopular().subscribe(
       (data) => {
         this.products = data;
         this.filteredProducts = this.shuffleArray(data).slice(0, 5); // מערבב ומציג רק 5 מוצרים

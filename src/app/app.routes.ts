@@ -41,9 +41,9 @@ export const routes: Routes = [
     title: 'Manage Products',
     children: [
       { path: '', redirectTo: 'viewProducts', pathMatch: 'full' },
-      { path: 'viewProducts', component: ViewProductsComponent },
-      { path: 'addProduct', component: AddProductComponent },
-      { path: 'editProduct/:id', component: EditProductComponent }
+      { path: 'viewProducts', component: ViewProductsComponent, data: { nav: true, showheader: true }, title: 'View Products' },
+      { path: 'addProduct', component: AddProductComponent, data: { nav: false, showheader: true }, title: 'Add Product' },
+      { path: 'editProduct/:id', component: EditProductComponent, data: { nav: false, showheader: true }, title: 'Edit Product' }
     ]
   },
 

@@ -7,7 +7,7 @@ import { User } from '../app/users/user';  // ודא שהנתיב נכון למ�
   providedIn: 'root',
 })
 export class CartService {
-  private apiUrl = 'http://localhost:5000/carts'; // עדכן לפי כתובת השרת
+  private apiUrl = 'http://localhost:5001/carts'; // עדכן לפי כתובת השרת
   private currentUserMail: string | null = null;
 
   constructor(private http: HttpClient) {}
@@ -73,7 +73,7 @@ export class CartService {
    * הוספת מוצר לעגלה לפי אימייל
    */
   addToCart(mail: string, productId: string): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/cart/add`, { mail, productId });
+    return this.http.post<any>(`${this.apiUrl}/cart/add`, { email: mail, productId });
   }
 
   /**

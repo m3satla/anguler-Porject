@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ProductsService } from '../products.service.service';
-import { Product } from '../product'; 
+import { Product } from '../product';
 import { ProdCardComponent } from '../prod-card/prod-card.component';
 import { CommonModule } from '@angular/common';
 import { CartService } from '../../services/cart.service';
@@ -54,10 +54,10 @@ export class CatalogComponent implements OnInit {
 
   setCategory(category: string): void {
     this.selectedCategory = category;
-    this.filteredProducts = category === 'All' 
-      ? [...this.products] 
+    this.filteredProducts = category === 'All'
+      ? [...this.products]
       : this.products.filter(product => product.category === category);
-    
+
     console.log("✅ Filtered products:", this.filteredProducts);
   }
 
@@ -83,13 +83,12 @@ export class CatalogComponent implements OnInit {
     }
 
     const user = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
-    if (!user || !user.mail) {
+    if (!user || !user._email) {
       alert('You must be logged in to add items to the cart.');
       this.router.navigate(['/login']);
       return;
     }
-
-    this.cartService.addToCart(user.mail, product._id).subscribe({
+    this.cartService.addToCart(user._email, product._id).subscribe({
       next: () => {
         console.log('🛒 Product added to cart:', product);
       },

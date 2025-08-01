@@ -1,3 +1,4 @@
+// product.ts
 export class Product {
   _id?: string;
   name: string;
@@ -10,7 +11,7 @@ export class Product {
   mincnt?: number;
   id: any;
   desc: any;
-type: any;
+  type: any;
 
   constructor(data?: Partial<Product>) {
     this._id = data?._id ?? '';
@@ -22,17 +23,18 @@ type: any;
     this.category = data?.category ?? '';
     this.cnt = data?.cnt;
     this.mincnt = data?.mincnt;
+    this.id = data?.id;
+    this.desc = data?.desc;
+    this.type = data?.type;
   }
 
-isValid(): boolean {
-  return (
-    !!this.name && this.name.length >= 3 &&
-    !!this.catalog && this.catalog.length >= 3 &&
-    typeof this.price === 'number' && this.price >= 0 &&
-    !!this.description && this.description.length >= 3 &&
-    !!this.imgPath && this.imgPath.startsWith('http')
-  );
-}
-
-
+  isValid(): boolean {
+    return (
+      !!this.name && this.name.length >= 3 &&
+      !!this.catalog && this.catalog.length >= 3 &&
+      typeof this.price === 'number' && this.price >= 0 &&
+      !!this.description && this.description.length >= 3 &&
+      !!this.imgPath && this.imgPath.startsWith('http')
+    );
+  }
 }

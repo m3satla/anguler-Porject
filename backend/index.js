@@ -13,7 +13,7 @@ app.use('/uploads', express.static('uploads'));
 
 // הגדרת רשימת מקורות מורשים ל-CORS
 const whitelist = [
-  'http://localhost:5001', // express
+  'http://localhost:5000', // express
   'http://localhost:4200', // angular
 ];
 const corsOptions = {

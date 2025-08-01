@@ -1,0 +1,61 @@
+<div class="order-history">
+  <h2>היסטוריית הזמנות</h2>
+
+  <div *ngIf="loading" class="loading">
+    טוען הזמנות...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error && orders.length === 0" class="no-orders">
+    לא נמצאו הזמנות.
+  </div>
+
+  <div *ngFor="let order of orders" class="order-card">
+    <h3>הזמנה: {{ order._id || 'לא ידוע' }}</h3>
+    <p>תאריך: {{ order.createdAt | date:'medium' }}</p>
+    <p>סטטוס: {{ order.paid ? 'שולם' : 'לא שולם' }}</p>
+
+    <table class="order-items" *ngIf="order.products && order.products.length > 0">
+      <thead>
+        <tr>
+          <th>תמונה</th>
+          <th>שם מוצר</th>
+          <th>קטגוריה</th>
+          <th>מחיר ליחידה</th>
+          <th>כמות</th>
+          <th>סה"כ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of order.products">
+          <td>
+       <img
+  *ngIf="item.product?.imgPath"
+  [src]="item.product?.imgPath"
+  [alt]="item.product?.name || 'תמונה לא זמינה'"
+  width="60"
+  height="60"
+/>
+
+          </td>
+          <td>{{ item.product?.name || 'לא ידוע' }}</td>
+          <td>{{ item.product?.category || 'לא ידוע' }}</td>
+          <td>{{ item.product?.price | currency:'ILS':'symbol':'1.2-2' }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ (item.quantity * (item.product?.price || 0)) | currency:'ILS':'symbol':'1.2-2' }}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5" style="text-align: right; font-weight: bold;">סכום להזמנה:</td>
+          <td style="font-weight: bold;">
+            {{ calculateOrderTotal(order.products) | currency:'ILS':'symbol':'1.2-2' }}
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

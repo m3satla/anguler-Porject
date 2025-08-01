@@ -1,4 +1,4 @@
-import { catchError, map, Observable, of } from "rxjs";
+import { catchError, Observable, of } from "rxjs";
 import { Product } from "./product";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
@@ -7,7 +7,7 @@ import { Injectable } from "@angular/core";
   providedIn: 'root',
 })
 export class ProductsService {
-  private apiUrl = 'http://localhost:5001/Products'; // התאמה לשם עם אות גדולה
+private apiUrl = 'http://localhost:5000/products';
 
   constructor(private http: HttpClient) {}
 
@@ -19,19 +19,9 @@ export class ProductsService {
   // 2. שליפת מוצר לפי מזהה
   getById(id: string): Observable<Product | null> {
     return this.http.get<Product>(`${this.apiUrl}/product/${id}`).pipe(
-      map(product => product ?? null)
+      catchError(() => of(null))
     );
   }
-
-  getPopular(): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.apiUrl}/showPopular`);
-  }
-
-
-
-
-
-
 
   // 3. שליפת מוצרים לפי קטגוריה
   getProductsByCategory(category: string): Observable<Product[]> {
@@ -39,7 +29,7 @@ export class ProductsService {
   }
 
   // 4. מוצרים פופולריים
-  getPopularProducts(): Observable<Product[]> {
+  getPopular(): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/showPopular`);
   }
 

@@ -17,6 +17,7 @@ export class NavbarComponent implements OnInit {
   navRoutes: { path: string; title: string; requiresAdmin?: boolean }[] = [];
   logged: boolean = false;
   showNavbar: boolean = true;
+userEmail: any|string;
 
   constructor(private router: Router, private route: ActivatedRoute) {
     this.router.events.subscribe(event => {

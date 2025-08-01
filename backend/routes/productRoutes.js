@@ -1,96 +1,54 @@
 const express = require('express');
 const router = express.Router();
-const Product = require('../models/Product');
-const {isNumberLike} = require('../utils/isNumber'); // נניח שיש לך פונקציה לבדוק אם ערך הוא מספר
-// GET מוצר לפי id - חייב להיות לפני ה-route של קטגוריה
-router.get('/product/:id', async (req, res) => {
-  const id = req.params.id;
-  if (!isNumberLike(id)) {
-    return res.status(400).json({ error: 'מזהה לא תקין' });
-  }
+const productController = require('../controllers/productController');
 
-  try {
-    const product = await Product.findOne({id});
-    if (!product) {
-      return res.status(404).json({ error: 'המוצר לא נמצא' });
-    }
-    res.json(product);
-  } catch (err) {
-    res.status(500).json({ error: 'שגיאה בשרת' });
-  }
-});
+/**
+ * נתיב לקבלת מוצר לפי מזהה (ID).
+ * נשלח GET ל-/product/:id
+ * מחזיר מוצר ספציפי או שגיאה אם לא נמצא.
+ */
+router.get('/product/:id', productController.getProductById);
 
-// 1. הצגת כל המוצרים
-router.get('/', async (req, res) => {
-  try {
-    const products = await Product.find();
-    res.json(products);
-  } catch (err) {
-    res.status(500).json({ error: 'שגיאה בשרת' });
-  }
-});
+/**
+ * נתיב לקבלת כל המוצרים.
+ * נשלח GET ל-/
+ * מחזיר רשימה של כל המוצרים במסד.
+ */
+router.get('/', productController.getAllProducts);
 
-// 2. הצגת לפי קטגוריה - שים לב לנתיב!
-router.get('/:category', async (req, res, next) => {
-  const category = req.params.category;
-  try {
-    if (category === 'showPopular') return next();
-    const products = await Product.find({ category });
-    res.json(products);
-  } catch (err) {
-    res.status(500).json({ error: 'שגיאה בשרת' });
-  }
-});
+/**
+ * נתיב לקבלת מוצרים פופולריים בלבד.
+ * נשלח GET ל-/showPopular
+ * מחזיר רשימת מוצרים עם isPopular = true.
+ */
+router.get('/showPopular', productController.getPopularProducts);
 
-// 3. הצגת מוצרים פופולריים
-router.get('/showPopular', async (req, res) => {
-  try {
-    const products = await Product.find({ isPopular: "true" });
-    res.json(products);
-  } catch (err) {
-    res.status(500).json({ error: 'שגיאה בשרת' });
-  }
-});
+/**
+ * נתיב לקבלת מוצרים לפי קטגוריה.
+ * נשלח GET ל-/:category
+ * מחזיר רשימת מוצרים שמתאימים לקטגוריה שנשלחה בפרמטר.
+ */
+router.get('/:category', productController.getProductsByCategory);
 
-// 4. הוספת מוצר חדש
-router.post('/addProduct', async (req, res) => {
-  try {
-    const newProduct = new Product(req.body);
-    await newProduct.save();
-    res.status(201).json(newProduct);
-  } catch (err) {
-    res.status(400).json({ error: err.message });
-  }
-});
+/**
+ * נתיב להוספת מוצר חדש.
+ * נשלח POST ל-/addProduct
+ * מקבל פרטי מוצר ב-body ושומר במסד.
+ */
+router.post('/addProduct', productController.addProduct);
 
-// 5. עדכון מוצר
-router.put('/updateProduct/:num', async (req, res) => {
-  try {
-    const updatedProduct = await Product.findByIdAndUpdate(
-      req.params.num,
-      req.body,
-      { new: true, runValidators: true }
-    );
-    if (!updatedProduct) {
-      return res.status(404).json({ error: 'המוצר לא נמצא' });
-    }
-    res.json(updatedProduct);
-  } catch (err) {
-    res.status(400).json({ error: err.message });
-  }
-});
+/**
+ * נתיב לעדכון מוצר לפי מזהה (ID).
+ * נשלח PUT ל-/updateProduct/:id
+ * מקבל נתוני עדכון ב-body ומעדכן את המוצר.
+ */
+router.put('/updateProduct/:id', productController.updateProduct);
 
-// 6. מחיקת מוצר
-router.delete('/deleteProduct/:num', async (req, res) => {
-  try {
-    const deletedProduct = await Product.findByIdAndDelete(req.params.num);
-    if (!deletedProduct) {
-      return res.status(404).json({ error: 'המוצר לא נמצא' });
-    }
-    res.json({ message: 'המוצר נמחק בהצלחה' });
-  } catch (err) {
-    res.status(400).json({ error: err.message });
-  }
-});
+/**
+ * נתיב למחיקת מוצר לפי מזהה (ID).
+ * נשלח DELETE ל-/deleteProduct/:id
+ * מוחק את המוצר המתאים ומחזיר הודעה.
+ */
+router.delete('/deleteProduct/:id', productController.deleteProduct);
 
 module.exports = router;

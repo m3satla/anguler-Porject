@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { User } from '../app/users/user';  // ודא שהנתיב נכון למחלקת User
+import { Cart } from './cart';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CartService {
-  private apiUrl = 'http://localhost:5001/carts'; // עדכן לפי כתובת השרת
+  private apiUrl = 'http://localhost:5000/carts'; // עדכן לפי כתובת השרת
   private currentUserMail: string | null = null;
 
   constructor(private http: HttpClient) {}
@@ -82,4 +83,11 @@ export class CartService {
   getCurrentUserEmail(): string | null {
     return this.currentUserMail;
   }
+  getOrderHistory(email: string): Observable<Cart[]> {
+return this.http.get<Cart[]>(`http://localhost:5000/carts/orders/${email}`);
+}
+getOrders(email: string): Observable<Cart[]> {
+return this.http.get<Cart[]>(`http://localhost:5000/carts/orders/${email}`);
+}
+
 }

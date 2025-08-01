@@ -1,0 +1,108 @@
+[{
+  "_id": {
+    "$oid": "684aad4a53c9e20aa17f0c17"
+  },
+  "mail": "Liranbensimon18@gmail.com",
+  "items": [
+    {
+      "productId": {
+        "$oid": "67d940c9c7f38513f712e0e8"
+      },
+      "quantity": 1,
+      "_id": {
+        "$oid": "684aad4c53c9e20aa17f0c1c"
+      }
+    },
+    {
+      "productId": {
+        "$oid": "67d940c9c7f38513f712e0e9"
+      },
+      "quantity": 1,
+      "_id": {
+        "$oid": "684aad4dc98e45d437cd75e1"
+      }
+    }
+  ],
+  "paid": true,
+  "createdAt": {
+    "$date": "2025-06-12T10:34:50.070Z"
+  },
+  "updatedAt": {
+    "$date": "2025-06-12T10:34:58.741Z"
+  },
+  "__v": 2
+},
+{
+  "_id": {
+    "$oid": "684aad52c98e45d437cd75ee"
+  },
+  "mail": "Liranbensimon18@gmail.com",
+  "items": [
+    {
+      "productId": {
+        "$oid": "67d940c9c7f38513f712e0e8"
+      },
+      "quantity": 2,
+      "_id": {
+        "$oid": "684ab0321fa731ee8be2d323"
+      }
+    },
+    {
+      "productId": {
+        "$oid": "67d940c9c7f38513f712e0e9"
+      },
+      "quantity": 1,
+      "_id": {
+        "$oid": "684ab0a9044bbb12eaf03f3c"
+      }
+    }
+  ],
+  "paid": true,
+  "createdAt": {
+    "$date": "2025-06-12T10:34:58.766Z"
+  },
+  "updatedAt": {
+    "$date": "2025-06-12T10:49:18.496Z"
+  },
+  "__v": 2
+},
+{
+  "_id": {
+    "$oid": "684ab0ae044bbb12eaf03f49"
+  },
+  "mail": "Liranbensimon18@gmail.com",
+  "items": [
+    {
+      "productId": {
+        "$oid": "67d940c9c7f38513f712e0ea"
+      },
+      "quantity": 1,
+      "_id": {
+        "$oid": "684ab237044bbb12eaf03f51"
+      }
+    }
+  ],
+  "paid": true,
+  "createdAt": {
+    "$date": "2025-06-12T10:49:18.523Z"
+  },
+  "updatedAt": {
+    "$date": "2025-06-12T10:55:54.930Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "684ab23a044bbb12eaf03f5c"
+  },
+  "mail": "Liranbensimon18@gmail.com",
+  "items": [],
+  "paid": false,
+  "createdAt": {
+    "$date": "2025-06-12T10:55:54.962Z"
+  },
+  "updatedAt": {
+    "$date": "2025-06-12T10:55:54.962Z"
+  },
+  "__v": 0
+}]

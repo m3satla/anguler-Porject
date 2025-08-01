@@ -1,0 +1,59 @@
+[{
+  "_id": {
+    "$oid": "67d93fc4c7f38513f712e0e3"
+  },
+  "id": "1",
+  "username": "m3satla",
+  "email": "Liranbensimon18@gmail.com",
+  "firstName": "Liran",
+  "lastName": "BenSimon",
+  "dateOfBirth": "2003-03-20",
+  "password": "Liranbs321",
+  "gender": "male",
+  "profilePicture": "http://localhost:4200/assets/profile/liran.jpg",
+  "age": 22,
+  "role": "Admin"
+},
+{
+  "_id": {
+    "$oid": "67d93fc4c7f38513f712e0e4"
+  },
+  "id": "2",
+  "username": "daniel",
+  "email": "daniel@gmail.com",
+  "firstName": "Daniel",
+  "lastName": "Fri",
+  "role": "normal",
+  "dateOfBirth": "2003-03-20",
+  "password": "Liranbs321",
+  "gender": "male",
+  "age": 30
+},
+{
+  "_id": {
+    "$oid": "68493029c2bf3f2305429ea1"
+  },
+  "firstName": "lalaa",
+  "lastName": "lala",
+  "email": "lirmix21@gmail.com",
+  "password": "Liranbs321@",
+  "gender": "Male",
+  "dateOfBirth": {
+    "$date": "2003-03-20T00:00:00.000Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68493eed2eb7360b4f7ac9fd"
+  },
+  "firstName": "bubu",
+  "lastName": "bubu",
+  "email": "bubu@gmail.com",
+  "password": "Liranbs321",
+  "gender": "Female",
+  "dateOfBirth": {
+    "$date": "2025-06-26T00:00:00.000Z"
+  },
+  "__v": 0
+}]

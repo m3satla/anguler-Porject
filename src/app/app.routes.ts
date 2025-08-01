@@ -13,6 +13,8 @@ import { ViewProductsComponent } from './view-products/view-products.component';
 import { AddProductComponent } from './add-product/add-product.component';
 import { EditProductComponent } from './edit-product/edit-product.component';
 import { ProfileComponent } from './profile/profile.component';
+import { OrderHistoryComponent } from './order-history/order-history.component';  // תייבא את הקומפוננטה שלך
+
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -48,6 +50,11 @@ export const routes: Routes = [
   },
 
   { path: 'product/:id', component: ProductDetailsComponent, data: { nav: false, showheader: false }, title: 'Product' },
+{
+  path: 'order-history/:email',
+  component: OrderHistoryComponent,
+  data:{nav:true,showheader:true},title: 'cart-history'
+},
 
   { path: '**', component: NotFoundComponent, data: { nav: false, showheader: false }, title: '404 Not Found' }
 ];

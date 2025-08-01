@@ -7,7 +7,7 @@ import { User } from './user';
   providedIn: 'root',
 })
 export class UsersService {
-  private apiUrl = 'http://localhost:5001/users';
+  private apiUrl = 'http://localhost:5000/users';
   private currentUserSubject: BehaviorSubject<User | null> = new BehaviorSubject<User | null>(null);
   public currentUser$: Observable<User | null> = this.currentUserSubject.asObservable();
 

@@ -15,6 +15,7 @@ export class CartComponent implements OnInit {
   cart: any = null;
   isUserLoggedIn: boolean = false;
   user: User | null = null;
+
   constructor(
     public cartService: CartService,
     public router: Router
@@ -26,28 +27,30 @@ export class CartComponent implements OnInit {
   }
 
   checkUserLogin() {
-    const user = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+    const userData = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
 
-    this.isUserLoggedIn = !!user;
-    this.user = new User(
-      user._id,
-      user._username,
-      user._email,
-      user._firstName,
-      user._lastName,
-      user._role,
-      new Date(user._dateOfBirth),
-      user._password,
-      user._gender,
-      user._profilePicture
-    );
-
+    this.isUserLoggedIn = !!userData && !!userData._email;
+    if (this.isUserLoggedIn) {
+      this.user = new User(
+        userData._id,
+        userData._username,
+        userData._email,
+        userData._firstName,
+        userData._lastName,
+        userData._role,
+        new Date(userData._dateOfBirth),
+        userData._password,
+        userData._gender,
+        userData._profilePicture
+      );
+    } else {
+      this.user = null;
+    }
   }
 
   loadCart() {
-    const user = this.user;
-    if (user && user.getEmail()) {
-      this.cartService.getCartFromMongo(user.getEmail()).subscribe({
+    if (this.user && this.user.getEmail()) {
+      this.cartService.getCartFromMongo(this.user.getEmail()).subscribe({
         next: (res: any) => {
           this.cart = res;
         },
@@ -73,15 +76,13 @@ export class CartComponent implements OnInit {
   getTotal(): number {
     if (!this.cart || !this.cart.items) return 0;
     return this.cart.items.reduce((sum: number, item: any) => {
-      // item.productId הוא ObjectId, צריך לוודא שיש מחיר - אם אתה עושה populate, תוכל לקבל item.productId.price
       return sum + item.quantity * (item.productId?.price || 0);
     }, 0);
   }
 
   checkout() {
-    const user = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
-    if (user && user.mail) {
-      this.cartService.checkout(user.mail).subscribe(() => {
+    if (this.user && this.user.getEmail()) {
+      this.cartService.checkout(this.user.getEmail()).subscribe(() => {
         this.loadCart();
         alert('Payment completed!');
       });

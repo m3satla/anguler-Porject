@@ -43,7 +43,7 @@ export class EditProductComponent implements OnInit {
             productCatalog: [this.product.catalog, [Validators.required, Validators.minLength(3)]],
             productPrice: [this.product.price, [Validators.required, Validators.min(0)]],
             productImage: [this.product.imgPath, [Validators.required, Validators.pattern(/^https?:\/\//)]],
-            productDescription: [this.product.desc, [Validators.required, Validators.minLength(3)]],
+            productDescription: [this.product.description, [Validators.required, Validators.minLength(3)]], // שים לב לתיקון כאן
             productCategory: [this.product.category, Validators.required],
           });
         } else {
@@ -85,7 +85,7 @@ export class EditProductComponent implements OnInit {
         this.product.catalog = this.editFormGroup.value.productCatalog;
         this.product.price = this.editFormGroup.value.productPrice;
         this.product.imgPath = this.editFormGroup.value.productImage;
-        this.product.desc = this.editFormGroup.value.productDescription;
+        this.product.description = this.editFormGroup.value.productDescription; // תיקון כאן
         this.product.category = this.editFormGroup.value.productCategory;
 
         this.productService.update(this.product).subscribe(
@@ -113,7 +113,7 @@ export class EditProductComponent implements OnInit {
         productCatalog: this.product.catalog,
         productPrice: this.product.price,
         productImage: this.product.imgPath,
-        productDescription: this.product.desc,
+        productDescription: this.product.description, // תיקון כאן
         productCategory: this.product.category,
       });
     }
